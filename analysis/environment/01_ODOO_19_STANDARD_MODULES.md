@@ -2,6 +2,8 @@
 
 Ce document recense les modules standards **Odoo 19.0 Community** (`LGPL-3`, vérifiés sur `odoo/odoo` branche `19.0`) constituant le socle applicatif d'**Amanus Livestock**. Aucune application Odoo superflue (CRM, Site web, eCommerce, Point de vente, etc.) ne doit être installée par défaut.
 
+> **Important (séparation P0 / P1)** : Ne pas installer automatiquement tous les modules des catégories A et B dès le socle initial. Seuls les modules **P0** doivent être installés pour V1.0 ; les modules **P1** (`product_expiry`, `stock_landed_costs`, `hr`, `project`, `maintenance`, `calendar`) sont installés lors de la préparation de V1.1. Voir la matrice détaillée dans [07_P0_P1_INSTALLATION_MATRIX.md](file:///c:/Users/Amanus/Documents/GitHub/amanus-livestock/analysis/environment/07_P0_P1_INSTALLATION_MATRIX.md).
+
 ---
 
 ## Catégorie A — Modules obligatoires (Socle)

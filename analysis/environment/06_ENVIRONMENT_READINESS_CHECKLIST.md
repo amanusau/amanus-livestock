@@ -14,8 +14,8 @@ Cette checklist permet de prononcer la conformité technique de l'environnement 
 
 ## 2. Modules standards Odoo 19.0 installés
 
-- [ ] **Catégorie A (Socle)** : `base`, `web`, `mail`, `contacts`, `product`, `stock`, `account`, `l10n_ma`, `purchase`, `sale_management`.
-- [ ] **Catégorie B (Fonctionnels)** : `stock_account`, `purchase_stock`, `sale_stock`, `analytic`, `product_expiry`, `stock_landed_costs`, `spreadsheet_dashboard`, `hr`, `project`, `maintenance`.
+- [ ] **Socle minimal P0 (V1.0)** : `base`, `web`, `mail`, `contacts`, `product`, `stock`, `account`, `l10n_ma`, `purchase`, `sale_management`, `purchase_stock`, `sale_stock`, `spreadsheet_dashboard` (+ `stock_account` et `analytic` installés automatiquement).
+- [ ] **Modules P1 (V1.1 — à installer au palier V1.1)** : `product_expiry`, `stock_landed_costs`, `hr`, `project`, `maintenance` *(+ `calendar` optionnel)*.
 - [ ] Aucun module Enterprise requis dans la liste des modules installés.
 - [ ] Aucun module tiers non audité installé.
 - [ ] `mrp` et `mrp_account` **non installés** sur le socle V1 par défaut (réservés P2).

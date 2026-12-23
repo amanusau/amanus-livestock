@@ -38,8 +38,12 @@ Cette checklist détaille le paramétrage standard à appliquer **après install
 - [ ] **Emplacements internes (`stock.location`)** : Structurer sous chaque entrepôt les emplacements physiques (*Magasin Aliments*, *Armoire Vétérinaire*, *Chambre Froide / Stock Lait*, *Quai Réception/Expédition*).
 - [ ] **Unités de mesure (`uom`)** : Activer les UoM multiples et vérifier les conversions (*kg*, *tonne*, *g*, *litre*, *sac 25 kg*, *sac 50 kg*, *unité / tête*).
 - [ ] **Catégories de produits (`product.category`)** : Créer l'arborescence métier (*Animaux négoce*, *Aliments & Fourrages*, *Médicaments & Vaccins*, *Productions animales*, *Équipements & Consommables*).
-- [ ] **Méthodes de valorisation** : Définir par catégorie la méthode de coût (CUMP / AVCO ou FIFO) et le mode de valorisation comptable (*Manuelle/Périodique* par défaut en Community, ou *Automatisée* selon arbitrage `Q-09`).
-- [ ] **Traçabilité lots & péremptions** : Activer le suivi par **Lots (`lot`)** et **Dates d'expiration (`use_expiration_date`)** sur les médicaments et produits animaux périssables (et sur les aliments si requis).
+- [ ] **Méthodes de valorisation *(en attente arbitrage `Q-09` — ne pas figer pour la production)*** :
+  - *Options disponibles nativement dans Odoo 19 Community* :
+    - **Méthode de coût (`property_cost_method`)** : Prix Standard (`standard`), Coût Moyen Pondéré / CUMP (`average`), ou Premier Entré Premier Sorti (`fifo`).
+    - **Valorisation comptable (`property_valuation`)** : Manuelle / Périodique (`manual_periodic`) ou Automatisée / Temps réel (`real_time`).
+  - *Paramétrage neutre proposé pour la base de développement (`amanus_dev_ref` uniquement)* : **Prix Standard / CUMP** avec **Valorisation Manuelle (`manual_periodic`)**, sans préjuger du choix définitif de production qui sera tranché avec `Q-09`.
+- [ ] **Traçabilité lots & péremptions** : Activer le suivi par **Lots (`lot`)** dès P0 ; activer **Dates d'expiration (`use_expiration_date`)** en P1 (`product_expiry`) sur les médicaments et produits animaux périssables.
 - [ ] **Règles de réapprovisionnement** : Configurer les seuils minimum (`stock.warehouse.orderpoint`) sur les aliments et médicaments critiques.
 
 ---

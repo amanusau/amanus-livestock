@@ -6,9 +6,23 @@ Ce document décline la décision **DEC-10 (`Q-02`)** validée par Amanus : **un
 
 ## 1. Distinction Serveur Physique vs Base PostgreSQL dédiée
 
-- **Base dédiée ≠ serveur dédié par client** : un même serveur PostgreSQL (ou cluster) peut héberger **plusieurs bases de données isolées** (`amanus_client_a`, `amanus_client_b`, `amanus_client_c`), chacune associée à son propre dossier `filestore/<nom_base>/`.
+- **Base dédiée ≠ serveur dédié par client** : un même serveur PostgreSQL (ou cluster) peut héberger **plusieurs bases de données isolées** (`amanus_prod_client1`, `amanus_prod_client2`, `amanus_prod_client3`), chacune associée à son propre dossier `filestore/<nom_base>/`.
 - Un client très volumineux (grand groupe multi-fermes) peut être migré à tout moment vers un serveur dédié par simple `pg_dump` / `pg_restore` + copie de son `filestore`, sans aucune modification applicative.
-- Pour filtrer les bases sur un même serveur Odoo selon le sous-domaine client, le paramètre `dbfilter = ^%h$` (ou `^%d$`) est activé dans `odoo.conf` avec `list_db = False` en production.
+
+### Configuration multi-bases sur un même serveur Odoo (`odoo.conf`)
+
+| Paramètre | Valeur recommandée (Production) | Rôle et justification |
+|---|---|---|
+| `db_name` | `False` | Ne force pas une base unique au démarrage ; permet au serveur Odoo de servir plusieurs bases clients. |
+| `db_user` | `odoo` | Rôle PostgreSQL propriétaire des bases (sans privilège `SUPERUSER` en production). |
+| `list_db` | `False` | Masque le sélecteur de bases `/web/database/selector` pour empêcher toute énumération inter-clients. |
+| `admin_passwd` | `<hash_pbkdf2_fort>` | Protège le gestionnaire de bases (généré automatiquement par Odoo au premier lancement ou via CLI). |
+| `dbfilter` | `^amanus_prod_%d$` *(ou `^%h$`)* | Route automatiquement chaque sous-domaine client vers sa base PostgreSQL dédiée. |
+
+**Exemple concret multi-clients sur un même serveur Odoo** :
+- `https://atlas.amanus.ma` (`%d = atlas`) → routé automatiquement vers la base PostgreSQL **`amanus_prod_atlas`**.
+- `https://souss.amanus.ma` (`%d = souss`) → routé automatiquement vers la base PostgreSQL **`amanus_prod_souss`**.
+- Les deux clients partagent le même conteneur Odoo et le même serveur PostgreSQL, mais leurs données, `filestore` et sauvegardes sont **physiquement séparés**.
 
 ---
 
