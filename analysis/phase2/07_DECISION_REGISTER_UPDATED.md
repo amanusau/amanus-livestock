@@ -1,0 +1,41 @@
+# 07 — REGISTRE DES DÉCISIONS MIS À JOUR (PHASE 2)
+
+Ce document met à jour le registre officiel des décisions (`DEC-01` à `DEC-13`) et des arbitrages (`Q-01` à `Q-11`) suite aux validations d'Amanus pour la Phase 2, sans jamais transformer une recommandation technique non validée (`DEC-02`, `DEC-04` à `DEC-09`) en décision confirmée.
+
+---
+
+## 1. Registre des décisions architecturales (`DEC-01` à `DEC-13`)
+
+| ID | Décision / Orientation | Statut officiel | Conséquences, risques & utilisation en Phase 2 | Source(s) |
+|---|---|---|---|---|
+| **DEC-01** | **Socle Odoo 19 Community (`LGPL-3`)** avec compatibilité structurelle Enterprise (0 dépendance Enterprise). | **CONFIRMÉE** | Socle de toutes les spécifications Phase 2. | CDC § 2.6, § 21.4 ; [03_ODOO_COMMUNITY_VERIFICATION.md](file:///c:/Users/Amanus/Documents/GitHub/amanus-livestock/analysis/review/03_ODOO_COMMUNITY_VERIFICATION.md) |
+| **DEC-02** | **Séparation Cheptel biologique vs Stock matériel** (`amanus.animal` / `amanus.herd.lot` dédiés ; `stock` natif pour aliments, médicaments, produits finis). | **RECOMMANDÉE — validation Amanus nécessaire** | *Hypothèse provisoire de conception utilisée en D2.1/D2.2*. Évite l'explosion du catalogue `product.product`. Risque : nécessite des ponts explicites vers `purchase`/`sale`. Validation requise avant Phase 3. | [01 — GENERAL_ANALYSIS.md](file:///c:/Users/Amanus/Documents/GitHub/amanus-livestock/analysis/01%20%E2%80%94%20GENERAL_ANALYSIS.md) ; [06 — RECOMMENDED_ARCHITECTURE.md](file:///c:/Users/Amanus/Documents/GitHub/amanus-livestock/analysis/06%20%E2%80%94%20RECOMMENDED_ARCHITECTURE.md) |
+| **DEC-03** | **Lots mixtes multi-espèces retenus** (`amanus.herd.lot` + `amanus.herd.lot.line`) avec suivi séparé par espèce. | **CONFIRMÉE** (`Q-01` validée Amanus) | Structurant pour D2.1, D2.2, D2.3 et D2.6. | CDC § 3.3 ; [04_ARCHITECTURE_REVIEW.md](file:///c:/Users/Amanus/Documents/GitHub/amanus-livestock/analysis/review/04_ARCHITECTURE_REVIEW.md) |
+| **DEC-04** | **Architecture en 11 modules principaux + micro-modules ponts (`auto_install: True`)**. | **RECOMMANDÉE — validation Amanus nécessaire** | *Hypothèse provisoire de conception*. Garantit l'installabilité indépendante P0/P1. Risque : multiplication des petits modules ponts à maintenir en CI. Validation requise avant Phase 3. | [04 — CUSTOM_MODULES.md](file:///c:/Users/Amanus/Documents/GitHub/amanus-livestock/analysis/04%20%E2%80%94%20CUSTOM_MODULES.md) ; [06_MODULE_DEPENDENCIES_REVIEW.md](file:///c:/Users/Amanus/Documents/GitHub/amanus-livestock/analysis/review/06_MODULE_DEPENDENCIES_REVIEW.md) |
+| **DEC-05** | **Retrait de `l10n_ma` de `amanus_livestock_core`** (déplacé au niveau Finance / Déploiement Maroc). | **RECOMMANDÉE — validation Amanus nécessaire** | *Hypothèse provisoire*. Évite de tirer `account` dans `core`. Risque : nécessite d'installer `l10n_ma` explicitement lors du provisionnement client Maroc. | [01_ANALYSIS_AUDIT.md](file:///c:/Users/Amanus/Documents/GitHub/amanus-livestock/analysis/review/01_ANALYSIS_AUDIT.md) (`AUD-01`) |
+| **DEC-06** | **Désactivation métier par drapeaux (`res.config.settings`)** plutôt que désinstallation technique Odoo. | **RECOMMANDÉE — validation Amanus nécessaire** | *Hypothèse provisoire*. Préserve les données historiques (CDC § 17.6.2). Risque : gestion de visibilité des menus/vues par groupes techniques. | CDC § 17.6.2 ; [05 — MODULE_DEPENDENCIES.md](file:///c:/Users/Amanus/Documents/GitHub/amanus-livestock/analysis/05%20%E2%80%94%20MODULE_DEPENDENCIES.md) |
+| **DEC-07** | **Architecture financière à 3 couches** (Comptabilité générale Odoo P0 / Analytique Odoo P1 / Moteur de coût de revient Amanus P1-P2). | **RECOMMANDÉE — validation Amanus nécessaire** | *Hypothèse provisoire*. Évite toute double comptabilisation. Risque : complexité des écritures de répartition analytique. | [05_FINANCIAL_MODEL_REVIEW.md](file:///c:/Users/Amanus/Documents/GitHub/amanus-livestock/analysis/review/05_FINANCIAL_MODEL_REVIEW.md) |
+| **DEC-08** | **Séparation `mrp.bom` vs `amanus.ration`** et intégration `mrp` via module optionnel `amanus_livestock_feeding_mrp` en **P2**. | **RECOMMANDÉE — validation Amanus nécessaire** | *Hypothèse provisoire P2*. N'impacte pas le périmètre V1. | [11_MRP_MANUFACTURING_INTEGRATION.md](file:///c:/Users/Amanus/Documents/GitHub/amanus-livestock/analysis/review/11_MRP_MANUFACTURING_INTEGRATION.md) |
+| **DEC-09** | **Traçabilité multi-lots via `stock.move` / `stock.move.line`** sur `amanus.feed.distribution.line` (gérant multi-lots, partiels et retours). | **RECOMMANDÉE — validation Amanus nécessaire** | *Hypothèse provisoire*. Supprime le défaut d'un `Many2one lot_id` unique. | [13_TRACEABILITY_AND_NUTRITION_TECHNICAL_VALIDATION.md](file:///c:/Users/Amanus/Documents/GitHub/amanus-livestock/analysis/review/13_TRACEABILITY_AND_NUTRITION_TECHNICAL_VALIDATION.md) |
+| **DEC-10** | **1 base PostgreSQL dédiée par client** (multi-company `res.company` possible dans chaque base). | **CONFIRMÉE** (`Q-02` validée Amanus) | Isolation physique inter-clients, backups granulaires. | [MASTER_ARCHITECTURE_AND_DECISIONS.md](file:///c:/Users/Amanus/Documents/GitHub/amanus-livestock/analysis/MASTER_ARCHITECTURE_AND_DECISIONS.md) |
+| **DEC-11** | **Odoo 19 Community + `account` + `l10n_ma`** (Enterprise non obligatoire) ; **suivi analytique du cheptel en V1** sans écritures automatiques d'actifs biologiques. | **CONFIRMÉE** (`Q-03`, `Q-04` validées Amanus) | Cadre comptable et analytique V1 figé. | [MASTER_ARCHITECTURE_AND_DECISIONS.md](file:///c:/Users/Amanus/Documents/GitHub/amanus-livestock/analysis/MASTER_ARCHITECTURE_AND_DECISIONS.md) |
+| **DEC-12** | **Vente au poids réel (`VE007`)** maintenue en **P0 / V1.0**. | **CONFIRMÉE** (`Q-05` validée Amanus) | Intégrée dans les specs `amanus_livestock_sale` P0. | [MASTER_ARCHITECTURE_AND_DECISIONS.md](file:///c:/Users/Amanus/Documents/GitHub/amanus-livestock/analysis/MASTER_ARCHITECTURE_AND_DECISIONS.md) |
+| **DEC-13** | **Français en V1.0 (P0) et Arabe + RTL complet en V1.1 (P1)** avec architecture compatible dès P0. | **CONFIRMÉE** (`Q-10` validée Amanus) | Contraintes QWeb/CSS neutres appliquées dès P0 ; traductions `ar.po` et tests PDF RTL complets en P1. | CDC § 14.13 ; Validation Phase 2 Amanus |
+
+---
+
+## 2. État complet des arbitrages (`Q-01` à `Q-11`)
+
+| ID | Arbitrage | Statut | Décision / Règle retenue |
+|---|---|---|---|
+| **Q-01** | Lots mixtes multi-espèces | **CONFIRMÉE** | Conservation des lots mixtes (`amanus.herd.lot` + `amanus.herd.lot.line`). |
+| **Q-02** | Topologie de déploiement | **CONFIRMÉE** | 1 base PostgreSQL dédiée par client (multi-company possible en interne). |
+| **Q-03** | Socle comptable (`FI004`) | **CONFIRMÉE** | Odoo 19 Community (`account` + `l10n_ma`), Enterprise non obligatoire. |
+| **Q-04** | Valorisation biologique cheptel V1 | **CONFIRMÉE** | Suivi analytique uniquement en V1 (pas d'écritures automatiques d'actifs biologiques). |
+| **Q-05** | Vente au poids réel (`VE007`) | **CONFIRMÉE** | Maintenue en **P0 / V1.0**. |
+| **Q-06** | Répartition coûts à l'individualisation | **CONFIRMÉE** | **Méthode hybride selon nature du coût** (acquisition, alimentation, soins individuels, charges communes) avec conservation exacte des coûts. |
+| **Q-07** | Blocage sanitaire des ventes | **CONFIRMÉE** | **Blocage automatique par défaut** si restriction active ; dérogation réservée aux profils autorisés avec **motif obligatoire** et traçabilité. |
+| **Q-08** | Répartition des charges indirectes | **CONFIRMÉE** | **Clés configurables selon nature des charges** (tête, poids vif, consommation réelle, temps de travail, surface) avec fréquence définie en specs. |
+| **Q-09** | Valorisation des stocks | **CONFIRMÉE** *(cadrage paramétrable)* | **Configuration adaptée par client** (CUMP, FIFO ou Standard ; manuelle/périodique ou temps réel). Choix comptable définitif non figé globalement. |
+| **Q-10** | Arabe et support RTL | **CONFIRMÉE** | **Français en V1.0 / P0** ; **Arabe + RTL complet en V1.1 / P1** sur architecture compatible dès P0. |
+| **Q-11** | Volumétrie cible | **CONFIRMÉE** *(cadre 3 profils)* | **3 profils** (Petit, Moyen, Grand groupe) avec seuils chiffrés présentés comme **hypothèses à valider**, non garanties sans tests de charge. |
