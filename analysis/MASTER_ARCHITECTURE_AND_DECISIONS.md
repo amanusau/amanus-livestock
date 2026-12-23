@@ -21,9 +21,10 @@
 | **DEC-07** | **Architecture financière à 3 couches** (Comptabilité générale Odoo P0 / Analytique Odoo P1 / Moteur de coût de revient Amanus P1-P2) avec source de vérité unique sans double comptabilisation. | **RECOMMANDÉE — validation Amanus nécessaire** | [05_FINANCIAL_MODEL_REVIEW.md](file:///c:/Users/Amanus/Documents/GitHub/amanus-livestock/analysis/review/05_FINANCIAL_MODEL_REVIEW.md) |
 | **DEC-08** | **Séparation stricte `mrp.bom` (recette de fabrication) vs `amanus.ration` (régime animal)** et intégration `mrp` via module pont optionnel `amanus_livestock_feeding_mrp` en **P2**. | **RECOMMANDÉE — validation Amanus nécessaire** | [11_MRP_MANUFACTURING_INTEGRATION.md](file:///c:/Users/Amanus/Documents/GitHub/amanus-livestock/analysis/review/11_MRP_MANUFACTURING_INTEGRATION.md), [12_NUTRITION_FORMULATION_AND_TRACEABILITY.md](file:///c:/Users/Amanus/Documents/GitHub/amanus-livestock/analysis/review/12_NUTRITION_FORMULATION_AND_TRACEABILITY.md) |
 | **DEC-09** | **Traçabilité multi-lots via `stock.move` / `stock.move.line`** sur `amanus.feed.distribution.line` (sans `Many2one lot_id` unique), gérant multi-lots, distributions partielles et retours. | **RECOMMANDÉE — validation Amanus nécessaire** | [13_TRACEABILITY_AND_NUTRITION_TECHNICAL_VALIDATION.md](file:///c:/Users/Amanus/Documents/GitHub/amanus-livestock/analysis/review/13_TRACEABILITY_AND_NUTRITION_TECHNICAL_VALIDATION.md) |
-| **DEC-10** | **Topologie de déploiement** : 1 base PostgreSQL par client vs base mutualisée multi-entreprises (`Q-02`). | **EN ATTENTE DE DÉCISION** | [04_ARCHITECTURE_REVIEW.md](file:///c:/Users/Amanus/Documents/GitHub/amanus-livestock/analysis/review/04_ARCHITECTURE_REVIEW.md), [09_FINAL_OPEN_QUESTIONS.md](file:///c:/Users/Amanus/Documents/GitHub/amanus-livestock/analysis/review/09_FINAL_OPEN_QUESTIONS.md) |
-| **DEC-11** | **Étendue comptable (`FI004`) & valorisation biologique du cheptel (`Q-03`, `Q-04`)**. | **EN ATTENTE DE DÉCISION** | [09_FINAL_OPEN_QUESTIONS.md](file:///c:/Users/Amanus/Documents/GitHub/amanus-livestock/analysis/review/09_FINAL_OPEN_QUESTIONS.md) |
-| **DEC-12** | **Priorité définitive de la vente au poids (`VE007`) et de l'Arabe RTL (`AD005`)** (`Q-05`, `Q-10`). | **EN ATTENTE DE DÉCISION** | [07_P0_P1_P2_FINAL_MATRIX.md](file:///c:/Users/Amanus/Documents/GitHub/amanus-livestock/analysis/review/07_P0_P1_P2_FINAL_MATRIX.md), [09_FINAL_OPEN_QUESTIONS.md](file:///c:/Users/Amanus/Documents/GitHub/amanus-livestock/analysis/review/09_FINAL_OPEN_QUESTIONS.md) |
+| **DEC-10** | **Topologie de déploiement** : 1 base PostgreSQL dédiée par client, avec multi-company natif (`res.company`) possible à l'intérieur de chaque base. | **CONFIRMÉE** (`Q-02` validée Amanus) | [04_ARCHITECTURE_REVIEW.md](file:///c:/Users/Amanus/Documents/GitHub/amanus-livestock/analysis/review/04_ARCHITECTURE_REVIEW.md), [09_FINAL_OPEN_QUESTIONS.md](file:///c:/Users/Amanus/Documents/GitHub/amanus-livestock/analysis/review/09_FINAL_OPEN_QUESTIONS.md) |
+| **DEC-11** | **Comptabilité générale & valorisation du cheptel** : socle Odoo 19 Community avec `account` et `l10n_ma` (Enterprise non obligatoire) ; suivi analytique du cheptel en V1, sans génération automatique d'écritures d'actifs biologiques. | **CONFIRMÉE** (`Q-03`, `Q-04` validées Amanus) | [05_FINANCIAL_MODEL_REVIEW.md](file:///c:/Users/Amanus/Documents/GitHub/amanus-livestock/analysis/review/05_FINANCIAL_MODEL_REVIEW.md), [09_FINAL_OPEN_QUESTIONS.md](file:///c:/Users/Amanus/Documents/GitHub/amanus-livestock/analysis/review/09_FINAL_OPEN_QUESTIONS.md) |
+| **DEC-12** | **Vente au poids réel (`VE007`)** maintenue en **P0 / V1.0**. | **CONFIRMÉE** (`Q-05` validée Amanus) | [07_P0_P1_P2_FINAL_MATRIX.md](file:///c:/Users/Amanus/Documents/GitHub/amanus-livestock/analysis/review/07_P0_P1_P2_FINAL_MATRIX.md), [09_FINAL_OPEN_QUESTIONS.md](file:///c:/Users/Amanus/Documents/GitHub/amanus-livestock/analysis/review/09_FINAL_OPEN_QUESTIONS.md) |
+| **DEC-13** | **Interface Arabe et support RTL complet (`AD005`)** : confirmation du palier V1.1 (P1) vs V1.0 (P0) (`Q-10`). | **EN ATTENTE DE DÉCISION** | [07_P0_P1_P2_FINAL_MATRIX.md](file:///c:/Users/Amanus/Documents/GitHub/amanus-livestock/analysis/review/07_P0_P1_P2_FINAL_MATRIX.md), [09_FINAL_OPEN_QUESTIONS.md](file:///c:/Users/Amanus/Documents/GitHub/amanus-livestock/analysis/review/09_FINAL_OPEN_QUESTIONS.md) |
 
 ---
 
@@ -37,7 +38,7 @@ La matrice Fit & Gap complète ([03 — FIT_GAP_MATRIX.md](file:///c:/Users/Aman
   - **Cheptel** : fiches individuelles, lots mixtes (`lot.line`), identification interne/officielle, entrées/sorties, mouvements, individualisation progressive, statuts, pesées, historique, inventaire physique, mortalité.
   - **Alimentation P0** : catalogue aliments, stocks, UoM, rations, affectation lots, besoins théoriques, distributions & sorties de stock.
   - **Santé P0** : fiches sanitaires (individu/lot), interventions, traitements, vaccinations, historique, mortalités.
-  - **Achats & Ventes P0** : fournisseurs/clients, devis, commandes, réceptions partielles, entrée cheptel à réception, vente individuelle/lot/partielle, sortie cheptel à livraison, facturation, *vente au poids (`VE007` — P0 recommandé à confirmer)*.
+  - **Achats & Ventes P0** : fournisseurs/clients, devis, commandes, réceptions partielles, entrée cheptel à réception, vente individuelle/lot/partielle, sortie cheptel à livraison, facturation, **vente au poids réel (`VE007` — confirmée P0)**.
   - **Finance & Reporting P0** : intégration comptable Odoo (`account` + `l10n_ma`), revenus/charges/factures/règlements, tableau de bord général (effectifs, stocks, achats/ventes).
 - **V1.1 (P1 — V1 étendue)** :
   - **Reproduction** : reproducteurs, saillies, IA, gestations, mises bas, nouveau-nés, mort-nés, sevrage, généalogie visuelle, indicateurs de base.
@@ -102,7 +103,7 @@ Cultures agricoles, pâturages et transhumance, points d'eau, abattoirs industri
 - **Droits & Traçabilité** : 13 profils utilisateurs mappés sur `res.groups` (Consulter / Créer / Modifier / Valider / Approuver / Annuler), `tracking=True` sur champs sensibles + `amanus.audit.log` immuable avec motif obligatoire.
 - **Compatibilité Community / Enterprise** : 0 dépendance aux modules Enterprise (`account_accountant`, `account_reports`, `account_budget`, `quality_control`, `approvals`, `planning`, `documents`, `stock_barcode`, `mrp_plm`). Validation CI prévue sur Community et Enterprise.
 - **Français, Arabe & RTL** : `i18n/fr.po` (P0) et `i18n/ar.po` (P1) complets, CSS/QWeb directionnellement neutre, polices arabes serveur pour QWeb PDF.
-- **Déploiement** : Option A (1 base PostgreSQL/client, recommandée pour isolation physique et sauvegardes granulaires) vs Option B (base mutualisée `res.company`) — **en attente de décision Q-02**.
+- **Déploiement** : **1 base PostgreSQL dédiée par client** (`DEC-10` **CONFIRMÉE**), tout en conservant `company_id` (`res.company`) sur tous les modèles pour permettre le multi-company à l'intérieur de chaque base cliente.
 
 ---
 
@@ -116,7 +117,7 @@ Cultures agricoles, pâturages et transhumance, points d'eau, abattoirs industri
 - **Articles stockés (aliments, médicaments)** : la facture fournisseur alimente uniquement la comptabilité générale. C'est la **sortie de stock validée** (distribution alimentaire ou traitement) qui impute le coût au lot/animal.
 - **Achats d'animaux & frais annexes** : constituent le coût d'acquisition initial de l'animal ou de la `lot_line_id`.
 - **Individualisation progressive & Ventes partielles** : transfert exact au prorata sans création ni duplication de coût ($C_{\text{lot}}' + \sum c_i = C_{\text{lot}}$). Mortalité figée en perte économique.
-- **Décisions comptables en attente** : étendue comptable Community vs Enterprise (`Q-03`), valorisation comptable générale vs analytique des naissances/mortalités (`Q-04`), mode de valorisation des stocks (`Q-09`).
+- **Décisions comptables** : `Q-03` (`account` + `l10n_ma` Community) et `Q-04` (suivi analytique du cheptel sans écritures automatiques d'actifs biologiques) sont **CONFIRMÉES**. Restent à arbitrer en Phase 2 : prorata d'individualisation (`Q-06`), clés de répartition indirecte (`Q-08`) et mode de valorisation des stocks (`Q-09`).
 
 ---
 
@@ -136,22 +137,22 @@ Conformément aux documents [11](file:///c:/Users/Amanus/Documents/GitHub/amanus
 | ID | Question reformulée | Impact | Blocage | Recommandation |
 |---|---|---|---|---|
 | **Q-01** | Lots mixtes multi-espèces (`amanus.herd.lot` + `amanus.herd.lot.line`, CDC § 3.3). | Structure cœur de `herd`, pesées, rations, coûts | **CONFIRMÉE — Non bloquante** | Décision retenue : conservation des lots mixtes multi-espèces (`lot` + `lot.line`) conformément au CDC § 3.3 (`DEC-03`). |
-| **Q-02** | Déployer en 1 base PostgreSQL par client ou en base mutualisée multi-entreprises ? | Sécurité `ir.rule`, isolation, backups, exploitation | **Bloquant Phase 2 (global)** | 1 base PostgreSQL par client / groupe client |
-| **Q-03** | `account` + `l10n_ma` Community suffit-il (`FI004`) ou faut-il Enterprise (`account_accountant`) pour certains clients ? | Flux comptables, rapprochement bancaire, licences | **Bloquant Phase 2 (Finance)** | Valider selon profil clients (Community suffit si compta externe) |
-| **Q-04** | Naissances/croît/mortalités : suivi analytique uniquement ou écritures comptables automatiques d'actif biologique ? | Modèle comptable `l10n_ma` et clôtures | **Bloquant Phase 2 (Finance)** | Analytique uniquement en V1 (à valider avec expert-comptable) |
-| **Q-05** | Confirmer la vente au poids réel (`VE007`) en **P0** (absente du tableau 14.9, présente en 18.10) ? | Périmètre V1.0 de `amanus_livestock_sale` | **Bloquant Phase 2 (Ventes P0)** | Maintenir en P0 pour l'engraissement ovin/bovin |
-| **Q-06** | Individualisation : proratiser les coûts du lot par **tête** ou par **poids** ? | Algorithme transfert coût (`finance`) | Fonctionnel (`finance` P1) | Prorata par tête par défaut |
-| **Q-07** | Blocages sanitaires (`VE011`) : strictement bloquants ou dérogatoires avec motif Direction/Vétérinaire ? | Workflow `sale_health` (P1) | Fonctionnel (`sale_health` P1) | Dérogatoire tracé dans `amanus.audit.log` |
-| **Q-08** | Quelles clés de répartition des charges indirectes livrer en P1 et à quelle fréquence ? | Moteur analytique (`finance` P1) | Fonctionnel (`finance` P1) | Effectif moyen + poids + manuel % |
-| **Q-09** | Valorisation des stocks (`stock_account`) : manuelle/périodique ou automatisée temps réel (CUMP/FIFO) ? | Paramétrage `product.category` | Fonctionnel (`stock` / `finance`) | CUMP / périodique selon maturité comptable client |
-| **Q-10** | Confirmer Arabe + RTL complet (`AD005`) en **V1.1 (P1)** et Français en **V1.0 (P0)** ? | Planning V1.0 vs V1.1 | Planning V1.0 / V1.1 | FR en V1.0, AR+RTL en V1.1 (conforme CDC § 14.13) |
-| **Q-11** | Volumétrie cible maximale (animaux actifs, fermes, utilisateurs simultanés) ? | Dimensionnement serveur, index SQL | Infrastructure / Tests charge | Définir 3 profils cibles (petit, moyen, grand groupe) |
+| **Q-02** | Topologie de déploiement : 1 base PostgreSQL dédiée par client (multi-company possible dans chaque base). | Sécurité `ir.rule`, isolation, backups, exploitation | **CONFIRMÉE — Non bloquante** | Décision retenue : 1 base PostgreSQL dédiée par client (`DEC-10`). |
+| **Q-03** | Socle comptable (`FI004`) : Odoo 19 Community avec `account` et `l10n_ma` (Enterprise non obligatoire). | Flux comptables, périmètre licences | **CONFIRMÉE — Non bloquante** | Décision retenue : Odoo 19 Community avec `account` et `l10n_ma` (`DEC-11`). |
+| **Q-04** | Valorisation du cheptel en V1 : suivi analytique sans écritures automatiques d'actifs biologiques. | Modèle comptable `l10n_ma` et clôtures | **CONFIRMÉE — Non bloquante** | Décision retenue : suivi analytique uniquement en V1 (`DEC-11`). |
+| **Q-05** | Vente au poids réel (`VE007`) maintenue en **P0 / V1.0**. | Périmètre V1.0 de `amanus_livestock_sale` | **CONFIRMÉE — Non bloquante** | Décision retenue : `VE007` en P0 / V1.0 (`DEC-12`). |
+| **Q-06** | Individualisation : proratiser les coûts du lot par **tête** ou par **poids** ? | Algorithme transfert coût (`finance`) | **EN ATTENTE DE DÉCISION** *(Non bloquant démarrage Phase 2)* | Prorata par tête par défaut |
+| **Q-07** | Blocages sanitaires (`VE011`) : strictement bloquants ou dérogatoires avec motif Direction/Vétérinaire ? | Workflow `sale_health` (P1) | **EN ATTENTE DE DÉCISION** *(Non bloquant démarrage Phase 2)* | Dérogatoire tracé dans `amanus.audit.log` |
+| **Q-08** | Quelles clés de répartition des charges indirectes livrer en P1 et à quelle fréquence ? | Moteur analytique (`finance` P1) | **EN ATTENTE DE DÉCISION** *(Non bloquant démarrage Phase 2)* | Effectif moyen + poids + manuel % |
+| **Q-09** | Valorisation des stocks (`stock_account`) : manuelle/périodique ou automatisée temps réel (CUMP/FIFO) ? | Paramétrage `product.category` | **EN ATTENTE DE DÉCISION** *(Non bloquant démarrage Phase 2)* | CUMP / périodique selon maturité comptable client |
+| **Q-10** | Confirmer Arabe + RTL complet (`AD005`) en **V1.1 (P1)** et Français en **V1.0 (P0)** ? | Planning V1.0 vs V1.1 | **EN ATTENTE DE DÉCISION** *(Non bloquant démarrage Phase 2)* | FR en V1.0, AR+RTL en V1.1 (conforme CDC § 14.13) |
+| **Q-11** | Volumétrie cible maximale (animaux actifs, fermes, utilisateurs simultanés) ? | Dimensionnement serveur, index SQL | **EN ATTENTE DE DÉCISION** *(Non bloquant démarrage Phase 2)* | Définir 3 profils cibles (petit, moyen, grand groupe) |
 
 ---
 
 ## 8. Contradictions et informations manquantes relevées entre documents
 
-1. **Vente au poids (`VE007`)** : présente en § 18.10 mais absente du tableau de priorités § 14.9 du CDC → **Arbitrage Q-05**.
+1. **Vente au poids (`VE007`)** : présente en § 18.10 mais absente du tableau de priorités § 14.9 du CDC → **Résolue (`DEC-12` / `Q-05` : confirmée en P0 / V1.0)**.
 2. **Santé P0 vs P1** : `01 — GENERAL_ANALYSIS.md` évoquait les blocages sanitaires sans préciser qu'ils sont **P1** dans le CDC § 14.5/14.9 → résolu dans [07_P0_P1_P2_FINAL_MATRIX.md](file:///c:/Users/Amanus/Documents/GitHub/amanus-livestock/analysis/review/07_P0_P1_P2_FINAL_MATRIX.md).
 3. **Traçabilité distribution (`lot_id` vs `stock_move_id`)** : `12` proposait un `Many2one lot_id` insuffisant pour le multi-lots → corrigé dans `13` via `stock_move_id` / `stock.move.line`.
 4. **Points techniques à vérifier sur instance Odoo 19.0 live** : taux/exonérations TVA agricole dans `l10n_ma` 19.0, rendu Arabe RTL des PDF QWeb et `spreadsheet_dashboard` sur Linux, et exécution CI sur Odoo 19 Enterprise.

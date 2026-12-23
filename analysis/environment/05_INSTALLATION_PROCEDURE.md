@@ -1,0 +1,20 @@
+# 05 — PROCÉDURE D'INSTALLATION REPRODUCTIBLE ODOO 19 COMMUNITY
+
+Cette procédure en **12 étapes** permet de monter un environnement Odoo 19.0 Community propre et reproductible (en local via Linux/WSL2 ou Docker, puis sur serveur Staging/Production).
+
+---
+
+| Étape | Description | Prérequis | Résultat attendu |
+|---|---|---|---|
+| **1. Préparation de l'environnement** | Provisionner Ubuntu 24.04 LTS (ou WSL2/Docker local), créer l'utilisateur système `odoo` sans droits root, configurer pare-feu (ports 22, 80, 443 uniquement en serveur). | Machine/VM Linux ou poste Docker | Système à jour, utilisateur `odoo` créé, accès SSH sécurisé. |
+| **2. Dépendances système** | Installer Python 3.10+, `python3-venv`, `build-essential`, `libpq-dev`, `libxml2-dev`, `libxslt1-dev`, `libldap2-dev`, `libsasl2-dev`, `wkhtmltopdf`, `fonts-noto`, `fonts-dejavu` (pour PDF arabe RTL), `git`. | Étape 1 | Toutes les librairies système, `wkhtmltopdf` et polices arabes installés. |
+| **3. Installation PostgreSQL** | Installer PostgreSQL (15/16/17), créer le rôle `odoo` (`CREATEUSER` uniquement si dev, ou rôles restreints en prod), vérifier l'encodage `UTF-8` et les locales (`C.UTF-8` / `fr_FR.UTF-8`). | Étape 2 | Service PostgreSQL actif, rôle `odoo` fonctionnel. |
+| **4. Installation Odoo 19 Community** | Cloner `https://github.com/odoo/odoo.git` sur la branche `19.0` (depth 1), créer le `venv`, installer `requirements.txt`, créer `odoo.conf` et le dossier `filestore`. | Étape 3 | Odoo 19.0 démarre sans erreur sur le port `8069` et répond à `/web/health`. |
+| **5. Installation des modules standards** | Créer la base `amanus_dev_ref` (sans données de démo) et installer uniquement les modules **Catégorie A + B** (`contacts`, `stock`, `account`, `l10n_ma`, `purchase_stock`, `sale_stock`, `product_expiry`, `stock_landed_costs`, `spreadsheet_dashboard`, `hr`, `project`, `maintenance`). | Étape 4 | Base initialisée avec tous les modules `LGPL-3` requis, zéro erreur dans les logs. |
+| **6. Configuration générale** | Activer `fr_FR` (défaut) et `ar_001`, configurer devise `MAD`, fuseau `Africa/Casablanca`, formats de date/nombre, infos société (ICE, RC, logo). | Étape 5 | Interface bilingue FR/AR fonctionnelle, devise `MAD` active. |
+| **7. Configuration comptable Maroc** | Vérifier le plan comptable `l10n_ma`, créer les journaux (`VTE`, `ACH`, `BNQ`, `CAI`, `OD`), configurer taxes TVA (avec validation expert-comptable sur TVA agricole) et conditions de paiement. | Étape 6 | Facture test client/fournisseur validée générant les écritures comptables marocaines attendues. |
+| **8. Configuration stocks, achats et ventes** | Créer 2 entrepôts tests (Ferme A / Ferme B), emplacements internes, UoM (`kg`, `tonne`, `sac`, `litre`, `tête`), catégories d'articles, suivi lots/péremption et politiques de facturation sur reçu/livré. | Étape 7 | Flux achat → réception partielle → stock et vente → livraison → facture validés. |
+| **9. Utilisateurs et droits** | Créer des comptes tests pour les profils clés (Direction, Resp. Exploitation, Cheptel, Magasinier, Achats, Commercial, Comptable) et vérifier l'isolation multi-company sur 2 sociétés tests. | Étape 8 | Permissions conformes, aucune fuite inter-sociétés. |
+| **10. Vérification du fonctionnement** | Tester l'impression PDF QWeb en français et en arabe (vérification visuelle RTL), l'export Excel et les tableaux de bord `spreadsheet_dashboard`. | Étape 9 | PDF FR et AR RTL lisibles sans caractères cassés ; dashboards opérationnels. |
+| **11. Préparation du dépôt Git** | Structurer `amanus-livestock` avec branches `main`, `staging`, `develop` et le dossier `addons/` + `addons/bridges/` référencé dans `addons_path` de `odoo.conf`. | Étape 4 | Dépôt Git structuré, `.gitignore` propre (pas de secrets ni `filestore`). |
+| **12. Préparation pour futurs modules Amanus** | Configurer l'exécution de `odoo-bin --test-enable` en local/CI, les scripts de sauvegarde `pg_dump` et la documentation d'accès développeurs. | Étapes 10 & 11 | Environnement prêt pour démarrer le développement Phase 3/4 après clôture de la Phase 2. |
